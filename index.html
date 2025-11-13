@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viral Hooks Explorer - 5000 Hooks</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="gradient-text">Viral Hooks Explorer</span>
+                </h1>
+                <p class="subtitle">Discover 5000+ viral hooks across 5 categories</p>
+            </div>
+        </header>
+
+        <!-- Search and Filter Section -->
+        <div class="controls-section">
+            <div class="controls-container">
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Search hooks... (e.g., 'AI', 'viral', 'strategy')"
+                    >
+                    <button id="clearSearch" class="clear-btn" style="display: none;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="category-filters">
+                    <button class="category-btn active" data-category="all">
+                        All <span class="badge" id="count-all">0</span>
+                    </button>
+                    <button class="category-btn" data-category="Curiosity">
+                        Curiosity <span class="badge" id="count-Curiosity">0</span>
+                    </button>
+                    <button class="category-btn" data-category="Problem-Solving">
+                        Problem-Solving <span class="badge" id="count-Problem-Solving">0</span>
+                    </button>
+                    <button class="category-btn" data-category="List-Based">
+                        List-Based <span class="badge" id="count-List-Based">0</span>
+                    </button>
+                    <button class="category-btn" data-category="Storytelling">
+                        Storytelling <span class="badge" id="count-Storytelling">0</span>
+                    </button>
+                    <button class="category-btn" data-category="Bold/Controversial">
+                        Bold/Controversial <span class="badge" id="count-Bold/Controversial">0</span>
+                    </button>
+                </div>
+
+                <!-- Results Count -->
+                <div class="results-info">
+                    <p id="resultsCount">Loading hooks...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hooks Grid -->
+        <main class="main-content">
+            <div id="hooksContainer" class="hooks-grid">
+                <!-- Hooks will be dynamically loaded here -->
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading hooks...</p>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <h3>No hooks found</h3>
+                <p>Try adjusting your search or filter criteria</p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with ❤️ for content creators • 5000 Viral Hooks Collection</p>
+        </footer>
+    </div>
+
+    <!-- Modal for Hook Details -->
+    <div id="hookModal" class="modal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <h2 class="modal-title">Hook Details</h2>
+                    <span id="modalHookId" class="modal-hook-id"></span>
+                </div>
+                <button class="modal-close" onclick="closeModal()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="modal-category-badge">
+                    <span id="modalCategory" class="hook-category"></span>
+                </div>
+                
+                <div class="modal-hook-text" id="modalHookText"></div>
+                
+                <div class="modal-divider"></div>
+                
+                <div class="modal-section">
+                    <h3 class="modal-section-title">Customization Tips</h3>
+                    <p class="modal-section-desc">Replace the bracketed placeholders with your specific content:</p>
+                    <ul class="modal-tips-list" id="modalTips"></ul>
+                </div>
+                
+                <div class="modal-section">
+                    <h3 class="modal-section-title">Usage Suggestions</h3>
+                    <div class="modal-usage-grid">
+                        <div class="usage-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                            <span>Social Media Posts</span>
+                        </div>
+                        <div class="usage-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                            <span>Email Subject Lines</span>
+                        </div>
+                        <div class="usage-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                            <span>Video Intros</span>
+                        </div>
+                        <div class="usage-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                            <span>Blog Headlines</span>
+                        </div>
+                        <div class="usage-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                            <span>Ad Copy</span>
+                        </div>
+                        <div class="usage-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                            <span>Landing Pages</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal()">Close</button>
+                <button class="btn-primary" onclick="copyModalHook()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    Copy Hook
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
